@@ -2,8 +2,8 @@
 
 An end-to-end machine learning project that predicts a person's medical insurance premium from health information. It covers training, experiment tracking, a model registry, a web app and Docker.
 
-![Form](D:\projects\end to end\app.png)
-![Form](D:\projects\end to end\comparisson.png)
+![Form](D:\projects\end to end\docs\app.png)
+![Form](D:\projects\end to end\docs\comparisson.png)
 
 ## Features
 
@@ -77,7 +77,7 @@ Returns: `{"premium_price": ...}`
 
 ## Results
 
-![Form](D:\projects\end to end\results.png)
+![Form](D:\projects\end to end\docs\results.png)
 
 ## What I learned
 
