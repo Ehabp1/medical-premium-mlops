@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical premium estimate</title>
+<style>
+:root{--bg:#eef4f3;--card:#fff;--ink:#14312f;--line:#c4d6d3;--accent:#0f6b63}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1d1c;--card:#172a28;--ink:#e4efed;--line:#33504c;--accent:#5cc4b8}}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:600px;margin:auto}
+form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+input[type=number]{display:block;width:100%;margin-top:4px;padding:8px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}
+fieldset{border:0;padding:0;margin:20px 0}
+.check{display:flex;gap:10px;align-items:center;padding:6px 0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+button{width:100%;padding:12px;font:600 1rem inherit;border:0;border-radius:6px;background:var(--accent);color:var(--card);cursor:pointer}
+output{display:block;margin-top:16px;text-align:center;font-size:1.8rem;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Medical premium estimate</h1>
+<p>Enter your details to see the predicted premium price.</p>
+<form id="form">
+  <div class="grid">
+    <label>Age<input type="number" name="Age" min="0" max="120" required></label>
+    <label>Height (cm)<input type="number" name="Height" min="1" required></label>
+    <label>Weight (kg)<input type="number" name="Weight" min="1" required></label>
+    <label>Major surgeries<input type="number" name="NumberOfMajorSurgeries" min="0" value="0" required></label>
+  </div>
+  <fieldset>
+    <legend>Tick what applies to you</legend>
+    <label class="check"><input type="checkbox" name="Diabetes">Diabetes</label>
+    <label class="check"><input type="checkbox" name="BloodPressureProblems">Blood pressure problems</label>
+    <label class="check"><input type="checkbox" name="AnyTransplants">Organ transplant</label>
+    <label class="check"><input type="checkbox" name="AnyChronicDiseases">Chronic disease</label>
+    <label class="check"><input type="checkbox" name="KnownAllergies">Known allergies</label>
+    <label class="check"><input type="checkbox" name="HistoryOfCancerInFamily">Family history of cancer</label>
+  </fieldset>
+  <button>Predict premium</button>
+  <output id="result" aria-live="polite"></output>
+</form>
+</main>
+<script>
+const form = document.getElementById("form");
+const result = document.getElementById("result");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = {};
+  for (const el of form.querySelectorAll("input"))
+    data[el.name] = el.type === "checkbox" ? Number(el.checked) : Number(el.value);
+  result.textContent = "Predicting…";
+  try {
+    const res = await fetch("/predict", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)});
+    if (!res.ok) throw new Error(res.status === 422 ? "Check the values: use whole numbers." : "Prediction failed. Check the API terminal.");
+    const {premium_price} = await res.json();
+    result.textContent = premium_price.toLocaleString("en-US", {maximumFractionDigits: 0});
+  } catch (err) {
+    result.textContent = err instanceof TypeError ? "Can’t reach the API. Is it running?" : err.message;
+  }
+});
+</script>
+</body>
+</html>

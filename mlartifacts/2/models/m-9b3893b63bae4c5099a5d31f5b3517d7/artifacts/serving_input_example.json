@@ -1,0 +1,54 @@
+{
+  "dataframe_split": {
+    "columns": [
+      "Age",
+      "Diabetes",
+      "BloodPressureProblems",
+      "AnyTransplants",
+      "AnyChronicDiseases",
+      "Height",
+      "Weight",
+      "KnownAllergies",
+      "HistoryOfCancerInFamily",
+      "NumberOfMajorSurgeries"
+    ],
+    "data": [
+      [
+        19,
+        0,
+        0,
+        0,
+        0,
+        146,
+        55,
+        0,
+        0,
+        0
+      ],
+      [
+        31,
+        0,
+        1,
+        0,
+        0,
+        162,
+        87,
+        0,
+        0,
+        0
+      ],
+      [
+        58,
+        1,
+        0,
+        0,
+        0,
+        147,
+        75,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+artifact_path: Lasso
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.10.10
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.3.2
+mlflow_version: 2.20.2
+model_size_bytes: 1467
+model_uuid: f265105d18d5433c9963c41eab0c8e48
+run_id: 839752122b74433294e14f7ef3e5ef7b
+utc_time_created: '2026-12-21 01:50:16.041089'

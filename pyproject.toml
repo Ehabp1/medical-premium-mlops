@@ -1,0 +1,22 @@
+[project]
+name = "end-to-end"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Ehabp1", email = "ehabashraf694@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "mlflow>=3.18.2",
+    "numpy>=2.2.6",
+    "pandas>=2.3.3",
+    "scikit-learn>=1.7.2",
+]
+
+[project.scripts]
+end-to-end = "end_to_end:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"

@@ -1,0 +1,20 @@
+artifact_path: MedicalPremium
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.10.10
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.3.2
+mlflow_version: 2.20.2
+model_size_bytes: 2369685
+model_uuid: 98fa7092aa4843ecb7b53ec704f88d19
+run_id: 3de4558151ff4975b3fa855b0cd4bb21
+utc_time_created: '2026-12-21 01:49:00.904564'
